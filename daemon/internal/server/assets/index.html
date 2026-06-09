@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deskflop Web Control Portal</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #07090e;
+            --surface-glass: rgba(13, 17, 23, 0.45);
+            --surface-glass-hover: rgba(22, 27, 34, 0.65);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --border-glass-glow: rgba(88, 166, 255, 0.25);
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --primary: #58a6ff;
+            --primary-glow: rgba(88, 166, 255, 0.35);
+            --success: #3fb950;
+            --success-glow: rgba(63, 185, 80, 0.3);
+            --font-display: 'Outfit', sans-serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: var(--font-sans);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Animated Fluid Gradient Mesh Backdrop */
+        .ambient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: -1;
+            overflow: hidden;
+            background: radial-gradient(circle at 10% 20%, #060a12 0%, #020408 100%);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.15;
+            animation: float 25s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .blob-2 {
+            width: 450px;
+            height: 450px;
+            background: #ab7eff;
+            bottom: -10%;
+            right: -10%;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            width: 350px;
+            height: 350px;
+            background: var(--success);
+            top: 40%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            33% {
+                transform: translate(50px, -70px) scale(1.1) rotate(120deg);
+            }
+            66% {
+                transform: translate(-40px, 30px) scale(0.9) rotate(240deg);
+            }
+        }
+
+        /* Main Glass Capsule Wrapper */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 40px auto;
+            background: var(--surface-glass);
+            border: 1px solid var(--border-glass);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(35px);
+            -webkit-backdrop-filter: blur(35px);
+            border-radius: 32px;
+            padding: 48px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            position: relative;
+            z-index: 10;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+                padding: 32px;
+                gap: 36px;
+            }
+        }
+
+        /* Onboarding Column */
+        .onboarding-flow {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .brand-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, #a47cff 100%);
+            box-shadow: 0 0 15px var(--primary-glow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-family: var(--font-display);
+            color: #fff;
+            font-size: 18px;
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 28px;
+            background: linear-gradient(to right, #ffffff, #c9d1d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            line-height: 1.5;
+        }
+
+        .steps-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(88, 166, 255, 0.1);
+            border: 1px solid rgba(88, 166, 255, 0.2);
+            color: var(--primary);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(88, 166, 255, 0.05);
+        }
+
+        .step-content {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .step-desc {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Status Pill */
+        .status-badge {
+            margin-top: 36px;
+            align-self: flex-start;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(63, 185, 80, 0.08);
+            border: 1px solid rgba(63, 185, 80, 0.15);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            color: var(--success);
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success-glow);
+            animation: pulse 1.8s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; box-shadow: 0 0 14px var(--success); }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+
+        /* Connection Card Column (Right) */
+        .connect-panel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 24px;
+        }
+
+        .glass-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.02);
+        }
+
+        /* QR Frame styling */
+        .qr-wrapper {
+            background: #fff;
+            padding: 16px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+        }
+
+        .qr-wrapper:hover {
+            transform: scale(1.03) rotate(1deg);
+        }
+
+        #qrcode {
+            width: 200px;
+            height: 200px;
+        }
+
+        /* Interface Switcher Dropdown */
+        .selector-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .selector-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .custom-select {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            color: var(--text-primary);
+            padding: 12px;
+            font-family: var(--font-sans);
+            font-size: 14px;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.2s, background-color 0.2s;
+            width: 100%;
+        }
+
+        .custom-select:hover, .custom-select:focus {
+            background: var(--surface-glass-hover);
+            border-color: var(--border-glass-glow);
+        }
+
+        .custom-select option {
+            background-color: #0d1117;
+            color: var(--text-primary);
+        }
+
+        /* Manual entry pills */
+        .info-grid {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .info-row {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.2s, border-color 0.2s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .info-row:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--border-glass-glow);
+        }
+
+        .info-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        .info-val {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .copy-icon {
+            color: var(--text-secondary);
+            font-size: 13px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .info-row:hover .copy-icon {
+            color: var(--primary);
+            background: rgba(88, 166, 255, 0.1);
+        }
+
+        /* Copy checkmark dynamic state */
+        .info-row.copied .copy-icon {
+            color: var(--success);
+            background: rgba(63, 185, 80, 0.15);
+        }
+
+        /* Tooltip notification */
+        .tooltip {
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%) translateY(5px);
+            background: #1f242c;
+            border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-primary);
+            font-size: 11px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.2s;
+            white-space: nowrap;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .info-row.copied .tooltip {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Footer styling */
+        .footer {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-align: center;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Onboarding flow & walkthrough -->
+        <div class="onboarding-flow">
+            <div class="brand">
+                <div class="brand-logo">D</div>
+                <h1 class="brand-title">DESKFLOP</h1>
+            </div>
+            <p class="subtitle">ヘッドレス接続コントロール • Setup Ecosystem</p>
+
+            <ul class="steps-list">
+                <li class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Open Deskflop App</h3>
+                        <p class="step-desc">Launch the Deskflop client on your Android mobile device. Ensure it's connected to the same Wi-Fi network.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Tap QR Scanner Icon</h3>
+                        <p class="step-desc">Tap the glassmorphic scan button next to the connect card. The secure system scanner will launch immediately.</p>
+                    </div>
+                </li>
+                <li class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3 class="step-title">Aim and Connect</h3>
+                        <p class="step-desc">Scan the QR code displayed on this dashboard. The app will auto-fill your credentials and establish an instant connection!</p>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                <span>Daemon Listening Active (Port 8765)</span>
+            </div>
+        </div>
+
+        <!-- Connection and QR panel -->
+        <div class="connect-panel">
+            
+            <div class="glass-card">
+                <div class="qr-wrapper">
+                    <!-- QR Code Canvas -->
+                    <div id="qrcode"></div>
+                </div>
+
+                <div class="selector-group">
+                    <label class="selector-label">Local IP Interface</label>
+                    <select id="ip-select" class="custom-select">
+                        <!-- Populated dynamically -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Manual copy coordinate deck -->
+            <div class="info-grid">
+                <div class="info-row" onclick="copyText('ip-val', this)">
+                    <div class="tooltip">Copied IP Address!</div>
+                    <div class="info-meta">
+                        <span class="info-label">Manual Host IP</span>
+                        <span id="ip-val" class="info-val">Loading...</span>
+                    </div>
+                    <div class="copy-icon">Copy</div>
+                </div>
+
+                <div class="info-row" onclick="copyText('port-val', this)">
+                    <div class="tooltip">Copied Port Number!</div>
+                    <div class="info-meta">
+                        <span class="info-label">WebSocket Port</span>
+                        <span id="port-val" class="info-val">8765</span>
+                    </div>
+                    <div class="copy-icon">Copy</div>
+                </div>
+
+                <div class="info-row" id="pin-row" onclick="copyText('pin-val', this)">
+                    <div class="tooltip">Copied Pairing PIN!</div>
+                    <div class="info-meta">
+                        <span class="info-label">Secure PIN</span>
+                        <span id="pin-val" class="info-val">----</span>
+                    </div>
+                    <div class="copy-icon">Copy</div>
+                </div>
+            </div>
+
+            <div class="footer">
+                Deskflop Daemon • Version 0.1.0 • Stable Build
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Include high-availability CDN-loaded qrcode generator asset -->
+    <script src="https://cdn.jsdelivr.net/gh/davidshimjs/qrcodejs@gh-pages/qrcode.min.js"></script>
+    <script>
+        let currentInfo = null;
+
+        // Fetch daemon details dynamically
+        async function fetchInfo() {
+            try {
+                const response = await fetch('/api/info');
+                if (!response.ok) throw new Error('API request failed');
+                
+                currentInfo = await response.json();
+                populateDropdown();
+                updateUI();
+            } catch (err) {
+                console.error('Error fetching connection info:', err);
+                document.getElementById('ip-val').textContent = '127.0.0.1';
+                document.getElementById('pin-val').textContent = '0000';
+                generateQR('127.0.0.1', 8765, '0000');
+            }
+        }
+
+        // Populate dynamic interfaces switcher
+        function populateDropdown() {
+            const select = document.getElementById('ip-select');
+            select.innerHTML = '';
+
+            if (!currentInfo.ips || currentInfo.ips.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = '127.0.0.1';
+                opt.textContent = 'Localhost (127.0.0.1)';
+                select.appendChild(opt);
+                return;
+            }
+
+            currentInfo.ips.forEach(ip => {
+                const opt = document.createElement('option');
+                opt.value = ip;
+                opt.textContent = ip;
+                select.appendChild(opt);
+            });
+
+            // Listen to select updates
+            select.addEventListener('change', (e) => {
+                updateUI(e.target.value);
+            });
+        }
+
+        // Update active UI details and generate QR code
+        function updateUI(selectedIp) {
+            if (!currentInfo) return;
+
+            const ip = selectedIp || document.getElementById('ip-select').value;
+            const port = currentInfo.port || 8765;
+            const pin = currentInfo.pin || '';
+
+            // Update manual entry card displays
+            document.getElementById('ip-val').textContent = ip;
+            document.getElementById('port-val').textContent = port;
+
+            const pinVal = document.getElementById('pin-val');
+            const pinRow = document.getElementById('pin-row');
+            if (pin) {
+                pinVal.textContent = pin;
+                pinRow.style.display = 'flex';
+            } else {
+                pinRow.style.display = 'none';
+            }
+
+            generateQR(ip, port, pin);
+        }
+
+        let qrCodeInstance = null;
+
+        // Generate the custom URI schema QR Code
+        function generateQR(host, port, pin) {
+            // deskflop://connect?host={IP}&port={PORT}&pin={PIN}
+            const connectionURI = `deskflop://connect?host=${host}&port=${port}&pin=${pin}`;
+            
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = ''; // clear
+
+            // Render to a dummy off-screen container to get the compiled matrix model
+            const dummy = document.createElement('div');
+            const qr = new QRCode(dummy, {
+                text: connectionURI,
+                correctLevel: QRCode.CorrectLevel.H
+            });
+
+            const model = qr._oQRCode;
+            if (!model) return;
+
+            const b = model.getModuleCount();
+            
+            // Create high-performance SVG element
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("width", "100%");
+            svg.setAttribute("height", "100%");
+            svg.setAttribute("viewBox", `0 0 ${b} ${b}`);
+            svg.style.display = "block";
+            svg.style.borderRadius = "12px";
+            
+            // Background
+            const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+            bg.setAttribute("width", b);
+            bg.setAttribute("height", b);
+            bg.setAttribute("fill", "#ffffff"); // high-contrast background
+            svg.appendChild(bg);
+            
+            // Draw dark modules as a single compound path to minimize DOM complexity and rendering overhead
+            let pathData = "";
+            for (let r = 0; r < b; r++) {
+                for (let c = 0; c < b; c++) {
+                    if (model.isDark(r, c)) {
+                        pathData += `M${c},${r}h1v1h-1z `;
+                    }
+                }
+            }
+            
+            const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+            path.setAttribute("d", pathData);
+            path.setAttribute("fill", "#07090e"); // brand dark color
+            svg.appendChild(path);
+            
+            qrContainer.appendChild(svg);
+        }
+
+        // Copy callback handles
+        function copyText(elementId, rowElement) {
+            const textToCopy = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                rowElement.classList.add('copied');
+                setTimeout(() => {
+                    rowElement.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Kickoff initialization
+        window.addEventListener('DOMContentLoaded', fetchInfo);
+    </script>
+</body>
+</html>

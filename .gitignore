@@ -1,0 +1,26 @@
+# Gradle files
+.gradle/
+build/
+**/build/
+
+# IDE settings
+.idea/
+*.iml
+.vscode/
+
+# Local properties (SDK paths, etc.)
+local.properties
+
+# Compiled executables and binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+daemon/daemon
+daemon/deskflop-daemon
+daemon/deskflop-daemon.exe
+
+# OS specific files
+Thumbs.db
+.DS_Store
